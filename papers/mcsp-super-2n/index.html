@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Super-2N De Morgan Circuit Lower Bound for the Minimum Circuit Size Problem — Uladzislau Artsemyeu</title>
+  <meta name="description" content="Uladzislau Artsemyeu proves a deterministic De Morgan circuit lower bound exceeding 2N for exact MCSP across a range of thresholds. The finite bounds are verified in Lean 4.">
+  <link rel="canonical" href="https://mrlzla.github.io/papers/mcsp-super-2n/">
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  <meta name="citation_title" content="A Super-2N De Morgan Circuit Lower Bound for the Minimum Circuit Size Problem">
+  <meta name="citation_author" content="Uladzislau Artsemyeu">
+  <meta name="citation_publication_date" content="2026/12/04">
+  <meta name="citation_online_date" content="2026/12/14">
+  <meta name="citation_pdf_url" content="https://mrlzla.github.io/papers/mcsp-super-2n/mcsp-super-2n.pdf">
+  <meta name="citation_language" content="en">
+  <meta property="og:title" content="A Super-2N De Morgan Circuit Lower Bound for the Minimum Circuit Size Problem">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mrlzla.github.io/papers/mcsp-super-2n/">
+  <meta property="article:published_time" content="2026-12-14">
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="/"><img src="/assets/mark.svg" alt="" width="34" height="34">Uladzislau Artsemyeu</a>
+    <nav aria-label="Main"><a href="/#papers">Papers</a><a href="/#about">About</a><a href="https://github.com/mrlzla">GitHub <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main class="wrap">
+    <article class="paper">
+      <a class="inline" href="/#papers"><span aria-hidden="true">←</span> All papers</a>
+      <h1>A Super-2<i>N</i> De Morgan Circuit Lower Bound for the Minimum Circuit Size Problem</h1>
+      <p class="byline">Uladzislau Artsemyeu</p>
+      <p class="date">Preprint &nbsp;·&nbsp; <time datetime="2026-12-04">4 December 2026</time> &nbsp;·&nbsp; 10 pages</p>
+      <div class="actions">
+        <a class="button" href="mcsp-super-2n.pdf" type="application/pdf">Read PDF <span aria-hidden="true">↗</span></a>
+        <a class="inline" href="mcsp-super-2n.bib" download>Download BibTeX <span aria-hidden="true">↓</span></a>
+      </div>
+      <section>
+        <h2>Abstract</h2>
+        <div class="abstract">
+          <p>Let <span class="math">MCSP<sub>m</sub>[s]</span> decide whether an <i>N</i> = 2<sup><i>m</i></sup>-bit truth table has a De Morgan circuit of size at most <i>s</i>. We prove that every deterministic De Morgan circuit for <span class="math">MCSP<sub>m</sub>[s]</span> has size at least</p>
+          <p class="formula">(2 + 1/105)<i>N</i> − <i>O</i>(<i>s</i> log(<i>m</i> + <i>s</i> + 1))</p>
+          <p>for <i>s</i> ≥ 12<i>m</i> + 8. Thus the bound exceeds 2<i>N</i> asymptotically at the cutoffs 13<i>m</i> and <i>m</i><sup>2</sup>, and at <i>s</i> = ⌊<i>N</i><sup>α</sup>⌋ for any fixed 0 &lt; α &lt; 1. The proof tracks the gate inputs needed to certify acceptance on the two constant truth tables. A circuit close to 2<i>N</i> has a small boundary of AND and OR components. We use rank-one quadratic truth tables to fix that boundary while leaving a large accepting subcube, which contradicts the sparsity of the YES set. The finite circuit lower bound and its threshold specializations are machine-checked in Lean 4.</p>
+        </div>
+      </section>
+      <section>
+        <h2>Formal proof</h2>
+        <p>The paper uses a <a href="https://github.com/mrlzla/cslib-frontier/blob/c0bae7267c6d1164c334306bfbc9c1c9cf6c2f13/CslibFrontier/Computability/MCSP/SuperTwoN.lean">pinned Lean 4 development</a>. The square-cutoff result was subsequently merged into CSLib Frontier in <a href="https://github.com/cslib-community/cslib-frontier/pull/10064">PR #10064</a>.</p>
+      </section>
+      <section>
+        <h2>AI assistance</h2>
+        <p>OpenAI Codex assisted with Lean proof development and refactoring, verification of the threshold specializations, and drafting and editing the manuscript.</p>
+        <p class="date">Posted on this site on <time datetime="2026-12-14">14 December 2026</time>.</p>
+      </section>
+    </article>
+  </main>
+  <footer class="wrap"><span>© 2026 Uladzislau Artsemyeu</span><a href="/#papers">All papers <span aria-hidden="true">↑</span></a></footer>
+</body>
+</html>
