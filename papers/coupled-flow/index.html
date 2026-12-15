@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Low-Rank Cutting Planes versus Local Exclusion Sharing on Regular Exact Cover — Uladzislau Artsemyeu</title>
+  <meta name="description" content="Uladzislau Artsemyeu constructs regular exact-cover instances refuted by two rounds of Chvátal–Gomory cuts that survive unbounded rounds of width-d local exclusion sharing. The main theorem is checked end to end in Lean 4.">
+  <link rel="canonical" href="https://mrlzla.github.io/papers/coupled-flow/">
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  <meta name="citation_title" content="Low-Rank Cutting Planes versus Local Exclusion Sharing on Regular Exact Cover">
+  <meta name="citation_author" content="Uladzislau Artsemyeu">
+  <meta name="citation_publication_date" content="2026/12/15">
+  <meta name="citation_online_date" content="2026/12/15">
+  <meta name="citation_pdf_url" content="https://mrlzla.github.io/papers/coupled-flow/coupled-flow.pdf">
+  <meta name="citation_language" content="en">
+  <meta property="og:title" content="Low-Rank Cutting Planes versus Local Exclusion Sharing on Regular Exact Cover">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mrlzla.github.io/papers/coupled-flow/">
+  <meta property="article:published_time" content="2026-12-15">
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="/"><img src="/assets/mark.svg" alt="" width="34" height="34">Uladzislau Artsemyeu</a>
+    <nav aria-label="Main"><a href="/#papers">Papers</a><a href="/#about">About</a><a href="https://github.com/mrlzla">GitHub <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main class="wrap">
+    <article class="paper">
+      <a class="inline" href="/#papers"><span aria-hidden="true">←</span> All papers</a>
+      <h1>Low-Rank Cutting Planes versus Local Exclusion Sharing on Regular Exact Cover</h1>
+      <p class="byline">Uladzislau Artsemyeu</p>
+      <p class="date">Preprint &nbsp;·&nbsp; <time datetime="2026-12-15">15 December 2026</time> &nbsp;·&nbsp; 13 pages</p>
+      <div class="actions">
+        <a class="button" href="coupled-flow.pdf" type="application/pdf">Read PDF <span aria-hidden="true">↗</span></a>
+        <a class="inline" href="coupled-flow.bib" download>Download BibTeX <span aria-hidden="true">↓</span></a>
+      </div>
+      <section>
+        <h2>Abstract</h2>
+        <div class="abstract">
+          <p>We construct unsatisfiable exact-cover instances with <i>N</i> distinct triples in which each element occurs three times. Two rounds of Chvátal–Gomory cuts suffice to refute the incidence equations with box constraints. On the same instances, sharing forbidden partial assignments of width <i>d</i> = Ω(<i>N</i>/log <i>N</i>) fails to yield a refutation even after arbitrarily many rounds. Each probe may use degree-2<i>d</i> polynomial calculus over any field, positive semidefinite local moments, or signed integer local moments. We also obtain a level-<i>d</i> strong SDP+AIP solution. The construction couples two modular flows through a common set of switches. Moving defects away from inspected vertices permits two different repairs of every probe in a stable set. Fourier analysis supplies an invariant for polynomial calculus and positive moment matrices whose coprime denominators yield signed integer witnesses. A binary encoding preserves the local interpretation and makes both modular totals available as linear identities after one round of cuts.</p>
+        </div>
+      </section>
+      <section>
+        <h2>Formal proof</h2>
+        <p>The main theorem is checked end to end in Lean&nbsp;4 as <code>coupled_flow_barrier</code> in <a href="https://github.com/cslib-community/cslib-frontier/pull/17249">CSLib Frontier pull request #17249</a>, pinned at commit <a href="https://github.com/cslib-community/cslib-frontier/pull/17249/commits/b3a324f51a2c0e43262c7108a76e895af3954600"><code>b3a324f51a2c</code></a>. The proof depends only on the axioms <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. Section&nbsp;7 of the paper explains how the formal statement matches the theorem and which two steps remain informal.</p>
+        <div class="actions">
+          <a class="inline" href="coupled-flow-verification.zip" download>Verification files (ZIP) <span aria-hidden="true">↓</span></a>
+          <a class="inline" href="verification/Check.lean">Check.lean <span aria-hidden="true">↗</span></a>
+          <a class="inline" href="verification/README.txt">Reproduction instructions <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+      <section>
+        <h2>AI assistance</h2>
+        <p>OpenAI Codex and Google Antigravity were used extensively to develop the construction and proofs, write and check Lean and Python code, search the literature, and draft and revise the manuscript. Anthropic Claude Code was used to revise the verification section and to rerun the Lean checks.</p>
+        <p class="date">Posted on this site on <time datetime="2026-12-15">15 December 2026</time>.</p>
+      </section>
+    </article>
+  </main>
+  <footer class="wrap"><span>© 2026 Uladzislau Artsemyeu</span><a href="/#papers">All papers <span aria-hidden="true">↑</span></a></footer>
+</body>
+</html>
