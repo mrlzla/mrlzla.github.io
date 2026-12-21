@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://mrlzla.github.io/</loc></url>
+  <url><loc>https://mrlzla.github.io/papers/signed-monotone-negations/</loc></url>
+  <url><loc>https://mrlzla.github.io/papers/xor-krw-asymmetric/</loc></url>
   <url><loc>https://mrlzla.github.io/papers/coupled-flow/</loc></url>
   <url><loc>https://mrlzla.github.io/papers/mcsp-super-2n/</loc></url>
 </urlset>

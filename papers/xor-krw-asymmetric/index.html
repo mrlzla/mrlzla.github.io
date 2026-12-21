@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tight Deterministic Communication Bounds for Asymmetric Vector XOR Composition — Uladzislau Artsemyeu</title>
+  <meta name="description" content="Uladzislau Artsemyeu gives a deterministic bucket protocol costing at most n + ceil(n/2) + O(log n) bits for the asymmetric vector XOR composition U_n ⊞ KW_g (and +2 bits for private tables), matching the (3/2)n - O(log n) lower bound of Mihajlin and Smal. Verified end to end in Lean 4.">
+  <link rel="canonical" href="https://mrlzla.github.io/papers/xor-krw-asymmetric/">
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  <meta name="citation_title" content="Tight Deterministic Communication Bounds for Asymmetric Vector XOR Composition">
+  <meta name="citation_author" content="Uladzislau Artsemyeu">
+  <meta name="citation_publication_date" content="2026/12/21">
+  <meta name="citation_online_date" content="2026/12/21">
+  <meta name="citation_pdf_url" content="https://mrlzla.github.io/papers/xor-krw-asymmetric/xor-krw-asymmetric.pdf">
+  <meta name="citation_language" content="en">
+  <meta property="og:title" content="Tight Deterministic Communication Bounds for Asymmetric Vector XOR Composition">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mrlzla.github.io/papers/xor-krw-asymmetric/">
+  <meta property="article:published_time" content="2026-12-21">
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="/"><img src="/assets/mark.svg" alt="" width="34" height="34">Uladzislau Artsemyeu</a>
+    <nav aria-label="Main"><a href="/#papers">Papers</a><a href="/#about">About</a><a href="https://github.com/mrlzla">GitHub <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main class="wrap">
+    <article class="paper">
+      <a class="inline" href="/#papers"><span aria-hidden="true">←</span> All papers</a>
+      <h1>Tight Deterministic Communication Bounds for Asymmetric Vector XOR Composition</h1>
+      <p class="byline">Uladzislau Artsemyeu</p>
+      <p class="date">Preprint &nbsp;·&nbsp; <time datetime="2026-12-21">21 December 2026</time> &nbsp;·&nbsp; 9 pages</p>
+      <div class="actions">
+        <a class="button" href="xor-krw-asymmetric.pdf" type="application/pdf">Read PDF <span aria-hidden="true">↗</span></a>
+        <a class="inline" href="xor-krw-asymmetric.bib" download>Download BibTeX <span aria-hidden="true">↓</span></a>
+        <a class="inline" href="https://hexagonmath.org/2612.05595">Hexagon record hexagon:2612.05595 <span aria-hidden="true">↗</span></a>
+      </div>
+      <section>
+        <h2>Abstract</h2>
+        <div class="abstract">
+          <p>We determine the deterministic communication complexity of the asymmetric vector XOR composition <i>U<sub>n</sub></i> ⊞ KW<sub><i>g</i></sub> of the universal relation with a vector-valued function <i>g</i> : {0,1}<sup><i>n</i></sup> → {0,1}<sup><i>n</i></sup>, using the score <i>x</i> ⊕ <i>g</i>(<i>y</i>) from revision&nbsp;1 of Mihajlin and Smal (ECCC TR20-116, Definitions&nbsp;29–30). We give an explicit deterministic bucket protocol that solves <i>U<sub>n</sub></i> ⊞ KW<sub><i>g</i></sub> for every <i>n</i> ≥ 1 and every public function <i>g</i> using at most <i>n</i> + ⌈<i>n</i>/2⌉ + ⌈log<sub>2</sub>(2<i>n</i>)⌉ + 2 bits of communication, including announcement of the output coordinate. For the multiplexor variant in which Alice and Bob hold private tables and must explicitly reject unequal tables or equal scores, two additional verification bits suffice, yielding at most <i>n</i> + ⌈<i>n</i>/2⌉ + ⌈log<sub>2</sub>(2<i>n</i>)⌉ + 4 bits. This matches the (3/2)<i>n</i> − <i>O</i>(log <i>n</i>) lower bound of Mihajlin and Smal up to logarithmic additive terms and proves that the asymmetric formulation cannot yield a lower bound beyond (3/2)<i>n</i> + <i>O</i>(log <i>n</i>). We also record a machine-checked Lean&nbsp;4 formalization in CSLib Frontier of both the new bucket upper bounds and the matching lower bound, including its transfer to the Boolean universal-relation composition <i>U<sub>n</sub></i> ◇ KW<sub><i>G</i></sub>. We make no claim regarding the symmetric formulation with score <i>g</i>(<i>x</i>) ⊕ <i>g</i>(<i>y</i>) in the CCC&nbsp;2021 and revision&nbsp;2 versions of Mihajlin and Smal, or regarding the full KRW conjecture.</p>
+        </div>
+      </section>
+      <section>
+        <h2>Formal proof</h2>
+        <p>All main results are checked end to end in Lean&nbsp;4 in <a href="https://github.com/cslib-community/cslib-frontier/pull/16743">CSLib Frontier #16743</a> (lower bound, commit <a href="https://github.com/cslib-community/cslib-frontier/commit/73ab09d8e5caec37bb0dc95a0e15cf4141961ba1"><code>73ab09d8e5ca</code></a>) and <a href="https://github.com/cslib-community/cslib-frontier/pull/16762">#16762</a> (bucket protocol upper bounds and transfer, commit <a href="https://github.com/cslib-community/cslib-frontier/commit/d013caeb3ce452bed1a554358933c6c46cac2e66"><code>d013caeb3ce4</code></a>). The proofs depend only on the axioms <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p>
+        <div class="actions">
+          <a class="inline" href="xor-krw-asymmetric-verification.zip" download>Verification files (ZIP) <span aria-hidden="true">↓</span></a>
+          <a class="inline" href="verification/Check.lean">Check.lean <span aria-hidden="true">↗</span></a>
+          <a class="inline" href="verification/README.txt">Reproduction instructions <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+      <section>
+        <h2>AI assistance</h2>
+        <p>OpenAI Codex and Google Antigravity were used to assist in developing the bucket protocol proof, writing and verifying the Lean&nbsp;4 formalizations, checking bibliographic metadata, and drafting and editing the manuscript.</p>
+        <p class="date">Posted on this site on <time datetime="2026-12-21">21 December 2026</time>.</p>
+      </section>
+    </article>
+  </main>
+  <footer class="wrap"><span>© 2026 Uladzislau Artsemyeu</span><a href="/#papers">All papers <span aria-hidden="true">↑</span></a></footer>
+</body>
+</html>
