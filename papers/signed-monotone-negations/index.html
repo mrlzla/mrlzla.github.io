@@ -3,21 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Signed Monotone Decompositions for Limited-Negation Circuits and a Sharper HALF-CLIQUE Bound — Uladzislau Artsemyeu</title>
-  <meta name="description" content="Uladzislau Artsemyeu proves an exact distributional characterization of De Morgan circuits with q NOT gates via signed monotone tests, preserving q with no additive loss, and applies it to reduce the HALF-CLIQUE log log N loss coefficient from two to one. Core theorems are checked in Lean 4.">
+  <title>Signed Monotone Decompositions for Limited-Negation Circuits and a Sharper CLIQUE Bound — Uladzislau Artsemyeu</title>
+  <meta name="description" content="Uladzislau Artsemyeu proves an exact distributional characterization of De Morgan circuits with q NOT gates via signed monotone tests, preserving q with no additive loss, and applies it unconditionally in Lean 4 to cut the CLIQUE log log N loss coefficient from two to one for all k(m)/log₂ m → ∞ and k(m) ≤ ⌈m/2⌉.">
   <link rel="canonical" href="https://mrlzla.github.io/papers/signed-monotone-negations/">
   <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/site.css">
-  <meta name="citation_title" content="Signed Monotone Decompositions for Limited-Negation Circuits and a Sharper HALF-CLIQUE Bound">
+  <meta name="citation_title" content="Signed Monotone Decompositions for Limited-Negation Circuits and a Sharper CLIQUE Bound">
   <meta name="citation_author" content="Uladzislau Artsemyeu">
   <meta name="citation_publication_date" content="2026/12/21">
-  <meta name="citation_online_date" content="2026/12/21">
+  <meta name="citation_online_date" content="2026/12/25">
   <meta name="citation_pdf_url" content="https://mrlzla.github.io/papers/signed-monotone-negations/signed-monotone-negations.pdf">
   <meta name="citation_language" content="en">
-  <meta property="og:title" content="Signed Monotone Decompositions for Limited-Negation Circuits and a Sharper HALF-CLIQUE Bound">
+  <meta property="og:title" content="Signed Monotone Decompositions for Limited-Negation Circuits and a Sharper CLIQUE Bound">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://mrlzla.github.io/papers/signed-monotone-negations/">
   <meta property="article:published_time" content="2026-12-21">
+  <meta property="article:modified_time" content="2026-12-25">
 </head>
 <body>
   <header class="wrap">
@@ -27,9 +28,9 @@
   <main class="wrap">
     <article class="paper">
       <a class="inline" href="/#papers"><span aria-hidden="true">←</span> All papers</a>
-      <h1>Signed Monotone Decompositions for Limited-Negation Circuits and a Sharper HALF-CLIQUE Bound</h1>
+      <h1>Signed Monotone Decompositions for Limited-Negation Circuits and a Sharper CLIQUE Bound</h1>
       <p class="byline">Uladzislau Artsemyeu</p>
-      <p class="date">Preprint &nbsp;·&nbsp; <time datetime="2026-12-21">21 December 2026</time> &nbsp;·&nbsp; 13 pages</p>
+      <p class="date">Preprint &nbsp;·&nbsp; <time datetime="2026-12-21">21 December 2026</time> (v2: <time datetime="2026-12-25">25 December 2026</time>) &nbsp;·&nbsp; 14 pages</p>
       <div class="actions">
         <a class="button" href="signed-monotone-negations.pdf" type="application/pdf">Read PDF <span aria-hidden="true">↗</span></a>
         <a class="inline" href="signed-monotone-negations.bib" download>Download BibTeX <span aria-hidden="true">↓</span></a>
@@ -38,18 +39,21 @@
       <section>
         <h2>Abstract</h2>
         <div class="abstract">
-          <p>We give an exact distributional characterization of De&nbsp;Morgan circuits with a bounded number of NOT gates that works for arbitrary (not necessarily monotone) promise problems and preserves the exact negation budget. Every circuit of size <i>S</i> using at most <i>q</i> NOT gates admits a pointwise identity ∑<sub><i>i</i>=1</sub><sup>2<sup><i>q</i></sup></sup> <i>G<sub>i</sub></i>(<i>x</i>) = ∑<sub><i>j</i>=1</sub><sup>2<sup><i>q</i></sup>−1</sup> <i>T<sub>j</sub></i>(<i>x</i>) + <i>C</i>(<i>x</i>), where every <i>G<sub>i</sub></i> and <i>T<sub>j</sub></i> is a monotone De&nbsp;Morgan circuit of size at most <i>S</i> + <i>q</i> + 1. Conversely, if finite sets <i>Y</i>, <i>Z</i> ⊆ {0,1}<sup><i>n</i></sup> satisfy the resulting two-sided margin inequality 1 ≤ 2<sup><i>q</i></sup><i>a</i> + (2<sup><i>q</i></sup> − 1)<i>b</i> for all pairs of probability distributions on <i>Y</i> and <i>Z</i> against size-<i>s</i> monotone tests, then minimax duality and approximate Carathéodory sampling produce a nonuniform separator using exactly <i>q</i> NOT gates and size polynomial in <i>n</i>, <i>s</i>, and 2<sup><i>q</i></sup>. Combining the forward decomposition with a finite copy-packing transfer bounds the number of packed copies of a monotone-hard seed by 6(2<sup><i>q</i></sup> − 1) for randomized circuits with pointwise success probability at least 2/3. Instantiating this transfer on HALF-CLIQUE (<i>N</i> = <i>m</i>(<i>m</i>−1)/2 edge bits, either rounding of <i>m</i>/2) cuts the log log <i>N</i> loss coefficient in Sheshadri&nbsp;(2026, Theorem&nbsp;5) and Nunley&nbsp;(2026) from two to one: every polynomial-size randomized circuit needs <i>q</i> ≥ ⌊log<sub>2</sub> <i>N</i>⌋ − ⌊log<sub>2</sub> ⌊log<sub>2</sub> <i>N</i>⌋⌋ − <i>O<sub>A</sub></i>(1) NOT gates, using an optional external Walsh seed of linear exponent due to McGuire&nbsp;(2026). We also prove polynomial-size monotone compilations of negation-limited circuits on sparse and logarithmic Hamming-weight bands. All core theorems are machine-checked in Lean&nbsp;4 in CSLib Frontier.</p>
+          <p>We give an exact distributional characterization of De&nbsp;Morgan circuits with a bounded number of NOT gates for arbitrary (not necessarily monotone) promise problems, preserving the negation budget. Every circuit of size <i>S</i> using at most <i>q</i> NOT gates admits a pointwise identity ∑<sub><i>i</i>=1</sub><sup>2<sup><i>q</i></sup></sup> <i>G<sub>i</sub></i>(<i>x</i>) = ∑<sub><i>j</i>=1</sub><sup>2<sup><i>q</i></sup>−1</sup> <i>T<sub>j</sub></i>(<i>x</i>) + <i>C</i>(<i>x</i>), where every <i>G<sub>i</sub></i>, <i>T<sub>j</sub></i> is a monotone De&nbsp;Morgan circuit of size at most <i>S</i> + <i>q</i> + 1. Conversely, if finite sets <i>Y</i>, <i>Z</i> ⊆ {0,1}<sup><i>n</i></sup> satisfy 1 ≤ 2<sup><i>q</i></sup><i>a</i> + (2<sup><i>q</i></sup> − 1)<i>b</i> for all distribution pairs on <i>Y</i>, <i>Z</i> against size-<i>s</i> monotone tests, then minimax duality and approximate Carathéodory sampling produce a nonuniform separator with exactly <i>q</i> NOT gates and size polynomial in <i>n</i>, <i>s</i>, and 2<sup><i>q</i></sup>. Combining the decomposition with a finite copy-packing transfer bounds packed copies of a monotone-hard seed by 6(2<sup><i>q</i></sup> − 1) for randomized circuits with pointwise success at least 2/3. Using an explicit XOR-shifted colouring of induced matchings and a native degree-3 bipartite perfect-matching seed (from Anthropic’s <i>crypto-notes</i> note&nbsp;000153), we instantiate this transfer unconditionally on CLIQUE (<i>N</i> = <i>m</i>(<i>m</i>−1)/2 edge bits) for every <i>k</i>(<i>m</i>) with <i>k</i>(<i>m</i>)/log<sub>2</sub> <i>m</i> → ∞ and <i>k</i>(<i>m</i>) ≤ ⌈<i>m</i>/2⌉, including HALF-CLIQUE: every polynomial-size randomized circuit needs <i>q</i> ≥ ⌊log<sub>2</sub> <i>N</i>⌋ − ⌊log<sub>2</sub> ⌊log<sub>2</sub> <i>N</i>⌋⌋ − <i>O<sub>A</sub></i>(1) NOT gates, cutting the log log <i>N</i> coefficient in Sheshadri&nbsp;(2026) and Nunley&nbsp;(2026, Theorem&nbsp;4) from two to one in the binary basis with zero external Lean dependencies. We also prove polynomial-size monotone compilations on sparse and logarithmic Hamming bands. All theorems are machine-checked in Lean&nbsp;4 in CSLib Frontier.</p>
         </div>
       </section>
       <section>
         <h2>Formal proof</h2>
-        <p>All native library theorems are checked end to end in Lean&nbsp;4 across five merged CSLib Frontier contributions:
+        <p>All theorems—including the unconditional CLIQUE and HALF-CLIQUE lower bounds—are checked end to end in Lean&nbsp;4 (<code>v4.38.0-rc2</code>) across eight merged CSLib Frontier contributions with zero external Lean dependencies:
           <a href="https://github.com/cslib-community/cslib-frontier/pull/18720">#18720</a> (sparse Hamming windows, <a href="https://github.com/cslib-community/cslib-frontier/commit/a15db70eb3dbdbd81209aa356bdd167322fb7c20"><code>a15db70eb3db</code></a>),
           <a href="https://github.com/cslib-community/cslib-frontier/pull/18730">#18730</a> (colored window sharing, <a href="https://github.com/cslib-community/cslib-frontier/commit/89ffe5a893cdaa25b14c11461d32cc1dcb72be26"><code>89ffe5a893cd</code></a>),
           <a href="https://github.com/cslib-community/cslib-frontier/pull/19329">#19329</a> (signed decomposition, <a href="https://github.com/cslib-community/cslib-frontier/commit/10c36c36c518a508ee73563021141fda9bb57640"><code>10c36c36c518</code></a>),
-          <a href="https://github.com/cslib-community/cslib-frontier/pull/19331">#19331</a> (exact-budget converse, <a href="https://github.com/cslib-community/cslib-frontier/commit/e7ef243f4eb5f0125a902bc9365f7ee43c46baee"><code>e7ef243f4eb5</code></a>), and
-          <a href="https://github.com/cslib-community/cslib-frontier/pull/19452">#19452</a> (conditional HALF-CLIQUE transfer, <a href="https://github.com/cslib-community/cslib-frontier/commit/a5b6c90bc12bf68ebcaa5e73917f38ca0dbd7982"><code>a5b6c90bc12b</code></a>).
-          The optional unconditional instantiation <code>comparisons/HalfClique/Check.lean</code> discharges the seed hypotheses using Sam McGuire’s pinned Walsh development (<code>shmcg/lifting</code> at <code>8f2c327</code>). The native proofs depend only on the axioms <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p>
+          <a href="https://github.com/cslib-community/cslib-frontier/pull/19331">#19331</a> (exact-budget converse, <a href="https://github.com/cslib-community/cslib-frontier/commit/e7ef243f4eb5f0125a902bc9365f7ee43c46baee"><code>e7ef243f4eb5</code></a>),
+          <a href="https://github.com/cslib-community/cslib-frontier/pull/19452">#19452</a> (conditional HALF-CLIQUE transfer, <a href="https://github.com/cslib-community/cslib-frontier/commit/a5b6c90bc12bf68ebcaa5e73917f38ca0dbd7982"><code>a5b6c90bc12b</code></a>),
+          <a href="https://github.com/cslib-community/cslib-frontier/pull/21589">#21589</a> (bipartite matching 2<sup>Ω(<i>n</i>)</sup> monotone lower bound from <i>crypto-notes</i> note&nbsp;000153, <a href="https://github.com/cslib-community/cslib-frontier/commit/c8ffe606a152a84010219ceeb34f64363e949c0b"><code>c8ffe606a152</code></a>),
+          <a href="https://github.com/cslib-community/cslib-frontier/pull/22091">#22091</a> (unconditional native HALF-CLIQUE bound, <a href="https://github.com/cslib-community/cslib-frontier/commit/56275dc9af2dfaec3cd68f01a9788ea7ecb10de8"><code>56275dc9af2d</code></a>), and
+          <a href="https://github.com/cslib-community/cslib-frontier/pull/22139">#22139</a> (explicit XOR-shifted colouring and general CLIQUE bound, <a href="https://github.com/cslib-community/cslib-frontier/commit/1c464e4075611132d1cf137a51fe6af0205f3245"><code>1c464e407561</code></a>).
+          All proofs depend only on the standard axioms <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code>.</p>
         <div class="actions">
           <a class="inline" href="signed-monotone-negations-verification.zip" download>Verification files (ZIP) <span aria-hidden="true">↓</span></a>
           <a class="inline" href="verification/Check.lean">Check.lean <span aria-hidden="true">↗</span></a>
@@ -58,8 +62,8 @@
       </section>
       <section>
         <h2>AI assistance</h2>
-        <p>OpenAI Codex and Google Antigravity were used to assist in developing the proofs, writing and checking the Lean&nbsp;4 formalizations, verifying references, and drafting and editing the manuscript.</p>
-        <p class="date">Posted on this site on <time datetime="2026-12-21">21 December 2026</time>.</p>
+        <p>OpenAI Codex, Anthropic Claude Code, and Google Antigravity were used to assist in developing the proofs, writing and checking the Lean&nbsp;4 formalizations, verifying references, and drafting and editing the manuscript.</p>
+        <p class="date">v1 posted <time datetime="2026-12-21">21 December 2026</time>; v2 posted <time datetime="2026-12-25">25 December 2026</time>.</p>
       </section>
     </article>
   </main>
