@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hybrid Clause Exchange on Regular Exact Cover — Uladzislau Artsemyeu</title>
+  <meta name="description" content="Uladzislau Artsemyeu proves that unsatisfiable regular exact-cover instances with empty second Chvátal–Gomory closure require cost exp(Ω(N/log² N)) in hybrid clause exchange uniformly over all fields, verified end to end in Lean 4.">
+  <link rel="canonical" href="https://mrlzla.github.io/papers/coupled-flow-exchange/">
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  <meta name="citation_title" content="Hybrid Clause Exchange on Regular Exact Cover">
+  <meta name="citation_author" content="Uladzislau Artsemyeu">
+  <meta name="citation_publication_date" content="2026/12/28">
+  <meta name="citation_online_date" content="2026/12/28">
+  <meta name="citation_pdf_url" content="https://mrlzla.github.io/papers/coupled-flow-exchange/hybrid-exchange.pdf">
+  <meta name="citation_language" content="en">
+  <meta property="og:title" content="Hybrid Clause Exchange on Regular Exact Cover">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mrlzla.github.io/papers/coupled-flow-exchange/">
+  <meta property="article:published_time" content="2026-12-28">
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="/"><img src="/assets/mark.svg" alt="" width="34" height="34">Uladzislau Artsemyeu</a>
+    <nav aria-label="Main"><a href="/#papers">Papers</a><a href="/#about">About</a><a href="https://github.com/mrlzla">GitHub <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main class="wrap">
+    <article class="paper">
+      <a class="inline" href="/#papers"><span aria-hidden="true">←</span> All papers</a>
+      <h1>Hybrid Clause Exchange on Regular Exact Cover</h1>
+      <p class="byline">Uladzislau Artsemyeu</p>
+      <p class="date">Preprint &nbsp;·&nbsp; <time datetime="2026-12-28">28 December 2026</time> &nbsp;·&nbsp; 8 pages</p>
+      <div class="actions">
+        <a class="button" href="hybrid-exchange.pdf" type="application/pdf">Read PDF <span aria-hidden="true">↗</span></a>
+        <a class="inline" href="hybrid-exchange.bib" download>Download BibTeX <span aria-hidden="true">↓</span></a>
+        <a class="inline" href="https://hexagonmath.org/2612.10391">Hexagon record hexagon:2612.10391 <span aria-hidden="true">↗</span></a>
+      </div>
+      <section>
+        <h2>Abstract</h2>
+        <div class="abstract">
+          <p>A prover may query input bits and publish clauses of arbitrary width. Each publication requires a polynomial calculus refutation under the falsifying assignment, with a fresh choice of field. We prove that arbitrarily large unsatisfiable regular exact-cover instances on <i>N</i> distinct triples have empty second Chvátal–Gomory closure but require hybrid proofs of cost exp(Ω(<i>N</i>/log<sup>2</sup> <i>N</i>)). More generally, survival at exclusion width 4<i>r</i> implies a cost of at least exp(<i>r</i><sup>2</sup>/(2<i>N</i>)). For a fixed finite collection of finite fields the asymptotic lower bound follows from Li’s width theorem and the earlier coupled-flow construction. We give a direct proof uniform over all fields. A single restriction shortens query paths, messages and certificate monomials simultaneously. We then replay each certificate under a small set of pins, so the argument needs no conversion of a tree into a list of publications. The direct bound and its application are formalized in Lean.</p>
+        </div>
+      </section>
+      <section>
+        <h2>Formal proof</h2>
+        <p>The direct bound and its coupled-flow application (<code>exchange_iff_no_cover</code>, <code>Survives.exchange_size</code>, and <code>coupled_flow_exchange</code>) are checked end to end in Lean&nbsp;4 (<code>v4.38.0-rc2</code>) in merged <a href="https://github.com/cslib-community/cslib-frontier/pull/23478">CSLib Frontier contribution #23478</a> at commit <a href="https://github.com/cslib-community/cslib-frontier/commit/48f56e6908e34a495b7fdc18f05d1acfb3ef8e51"><code>48f56e6908e3</code></a> (tree <code>5a649ecb7a44</code>). All three theorems depend only on the standard axioms <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code>.</p>
+        <div class="actions">
+          <a class="inline" href="hybrid-exchange-verification.zip" download>Verification files (ZIP) <span aria-hidden="true">↓</span></a>
+          <a class="inline" href="verification/Check.lean">Check.lean <span aria-hidden="true">↗</span></a>
+          <a class="inline" href="verification/README.txt">Reproduction instructions <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+      <section>
+        <h2>AI assistance</h2>
+        <p>OpenAI Codex was used extensively to develop the proof, implement and check the Lean&nbsp;4 formalization, compare primary sources, and draft and revise the manuscript. Separate AI agent contexts reviewed the argument and code. Google Antigravity assisted with repinning the merged commit, rebuilding the verification archives, and submitting the preprint.</p>
+        <p class="date">Posted on this site on <time datetime="2026-12-28">28 December 2026</time>.</p>
+      </section>
+    </article>
+  </main>
+  <footer class="wrap"><span>© 2026 Uladzislau Artsemyeu</span><a href="/#papers">All papers <span aria-hidden="true">↑</span></a></footer>
+</body>
+</html>
